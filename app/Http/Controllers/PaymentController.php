@@ -10,7 +10,7 @@ use App\Services\PaymentService;
 class PaymentController extends Controller
 {
     /**
-     * Process payment untuk booking
+     * Process payment booking
      *
      * @group Payment
      * @authenticated

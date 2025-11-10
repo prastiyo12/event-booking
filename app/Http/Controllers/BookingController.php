@@ -11,7 +11,7 @@ use App\Notifications\BookingConfirmed;
 class BookingController extends Controller
 {
     /**
-     * Get booking milik user
+     * Get booking user
      *
      * @group Bookings
      * @authenticated

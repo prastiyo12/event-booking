@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class TicketController extends Controller
 {
     /**
-     * Create ticket untuk event
+     * Create ticket event
      *
      * @group Tickets
      * @authenticated

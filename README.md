@@ -1,13 +1,14 @@
-# 🎫 Event Booking System API (Laravel 10/11)
+
+# 🎫 Event Booking System API — Laravel 10/11
 
 Backend REST API untuk sistem pemesanan tiket event dengan role-based access (Admin / Organizer / Customer).  
-Dibangun sesuai kebutuhan **technical assessment backend**.
+Dibangun untuk memenuhi **technical test backend interview**.
 
 ---
 
 ## 🚀 Features
 
-| Fitur | Status |
+| Feature | Status |
 |--------|--------|
 | 🔐 Authentication (Laravel Sanctum) | ✅ |
 | 👥 Role-based Access (Admin / Organizer / Customer) | ✅ |
@@ -15,43 +16,43 @@ Dibangun sesuai kebutuhan **technical assessment backend**.
 | 🎟 Ticket CRUD (Organizer & Admin) | ✅ |
 | 🛒 Booking tickets (Customer) | ✅ |
 | 💳 Mock Payment (`PaymentService`) | ✅ |
-| 🚧 Prevent Double Booking (Custom Middleware) | ✅ |
-| 🔔 Email Notification + Queue (Booking Confirmed) | ✅ |
-| ⚡ Event List Caching | ✅ |
-| 🧪 Automated testing (Feature + Unit ≥85% coverage) | ✅ |
-| 🧾 Auto Docs + Postman Collection (Scribe v5.5) | ✅ |
+| 🚧 Prevent Double Booking (Middleware) | ✅ |
+| 🔔 Booking Notification + Queue | ✅ |
+| ⚡ Event Caching | ✅ |
+| 🧪 Feature + Unit Tests (≥85% Coverage) | ✅ |
+| 🧾 API Docs + Postman Collection (Scribe v5.5) | ✅ |
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Laravel 10 / 11**
-- **Laravel Sanctum** — API Authentication
-- **Scribe v5.5** — API documentation + Postman generation
-- **Queue + Notification** (Database queue)
-- **PHPUnit** — automated tests (Feature & Unit)
-- **MySQL / PostgreSQL / SQLite compatible**
+- Laravel 10 / 11
+- Laravel Sanctum — Token authentication
+- Scribe — API Documentation + Postman generation
+- Queue Worker — Notification & async job
+- PHPUnit — Feature & Unit testing
+- MySQL / PostgreSQL / SQLite
 
 ---
 
 ## ⚙️ Setup Project
 
-### 1. Clone repository
+### 1. Clone Repository
 
-```bash
-git clone https://github.com/your-user/event-booking-api.git
-cd event-booking-api
+```sh
+git clone https://github.com/prastiyo12/event-booking.git
+cd event-booking
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 
-```bash
+```sh
 composer install
 ```
 
-### 3. Copy file `.env`
+### 3. Persiapkan `.env`
 
-```bash
+```sh
 cp .env.example .env
 ```
 
@@ -65,42 +66,65 @@ DB_PASSWORD=
 QUEUE_CONNECTION=database
 ```
 
-### 4. Generate application key
+### 4. Generate app key
 
-```bash
+```sh
 php artisan key:generate
 ```
 
-### 5. Jalankan migration + seeder
+---
 
-```bash
-php artisan migrate --seed
+## 🧠 Seeder (IMPORTANT)
+
+Generate semua data (Admin, Organizer, Customer, Event, Ticket, Booking):
+
+```sh
+php artisan migrate:fresh --seed
 ```
 
-Seeder akan otomatis membuat:
+Seeder menghasilkan otomatis:
 
 | Data | Jumlah |
 |------|--------|
-| Admin | 2 users |
-| Organizer | 3 users |
-| Customer | 10 users |
-| Event | 5 records |
-| Ticket | 15 records |
-| Booking + Payment | 20 records |
+| Admin | 2 |
+| Organizer | 3 |
+| Customer | 10 |
+| Event | 5 |
+| Ticket | 15 |
+| Booking | 20 |
 
-### 6. Jalankan Worker Queue (untuk notifikasi email)
+### ✅ Sample Login Accounts
 
-```bash
+| Role | Email | Password |
+|------|--------|----------|
+| Admin | admin1@example.com | password |
+| Admin | admin2@example.com | password |
+
+Untuk melihat akun organizer & customer:
+
+```sh
+php artisan tinker
+>>> User::where('role', 'organizer')->get(['id','email']);
+>>> User::where('role', 'customer')->get(['id','email']);
+```
+
+---
+
+## 🚀 Run Queue Worker (untuk Notification)
+
+```sh
 php artisan queue:work
 ```
 
-### 7. Jalankan server
+---
 
-```bash
+## ▶️ Jalankan Server
+
+```sh
 php artisan serve
 ```
 
-API siap diakses:
+API tersedia pada:
 
 ```
 http://localhost:8000/api
@@ -108,110 +132,58 @@ http://localhost:8000/api
 
 ---
 
-## 🔐 Authentication — Bearer Token (Sanctum)
+## 🔐 Authentication (Sanctum)
 
 Flow:
 
-1. `POST /api/register`
-2. `POST /api/login`
-3. Response login berisi token → gunakan sebagai Bearer Token
-
-Header:
-
-```
-Authorization: Bearer <token>
-```
+1. Login
+2. Copy token dari response
+3. Klik **Authorize** di Scribe Docs
 
 ---
 
-## 📄 API Documentation (Scribe v5.5)
+## 📄 API Docs (Scribe)
 
-Generate dokumentasi:
+Generate docs:
 
-```bash
+```sh
 php artisan scribe:generate
 ```
 
-Dokumen tersedia di browser:
+Docs tersedia di:
 
-👉 http://localhost:8000/docs
-
-Output Scribe:
-
-| Output | Lokasi |
-|--------|--------|
-| ✅ HTML Documentation | `public/docs/index.html` |
-| ✅ Postman Collection (auto generated) | `public/docs/collection.json` |
-| ✅ OpenAPI Spec (compatible Swagger) | `public/docs/openapi.yaml` |
+➡️ http://localhost:8000/docs
 
 ---
 
-## 🧪 Automated Testing
+## ✅ Testing
 
 Jalankan semua test:
 
-```bash
+```sh
 php artisan test
 ```
 
-Dengan target coverage ≥ 85%:
+Coverage minimal:
 
-```bash
+```sh
 php artisan test --coverage --min=85
 ```
 
-Tests tersedia pada:
-
-```
-tests/Feature/AuthFeatureTest.php
-tests/Feature/EventFeatureTest.php
-tests/Feature/BookingPaymentFeatureTest.php
-tests/Unit/PaymentServiceTest.php
-```
-
 ---
 
-## 👤 Roles & Permission Logic
-
-| Role | Permissions |
-|------|-------------|
-| **Admin** | full access |
-| **Organizer** | manage events/tickets they created |
-| **Customer** | booking & manage own bookings only |
-
----
-
-## 📂 Main Structure (highlight)
+## 📂 Struktur Utama
 
 ```
 app/
- ├── Http/
- │   ├── Controllers/
- │   │   ├── AuthController.php
- │   │   ├── EventController.php
- │   │   ├── TicketController.php
- │   │   ├── BookingController.php
- │   │   └── PaymentController.php
- │   └── Middleware/
- │       ├── RoleMiddleware.php
- │       └── PreventDoubleBooking.php
- ├── Services/
- │   └── PaymentService.php
- └── Traits/
-     └── CommonQueryScopes.php
+ ├── Http/Controllers/
+ ├── Http/Middleware/
+ ├── Services/PaymentService.php
+ └── Traits/CommonQueryScopes.php
 ```
 
 ---
 
 ## 🪪 License
 
-MIT License.
-
----
-
-### ✉️ Notes
-
-- Postman Collection otomatis tersedia setelah menjalankan Scribe.
-- Role default user = `customer` (jika register tanpa input role).
-
-> ⚡ System siap dibuktikan dengan demo via Postman atau Swagger UI.
+MIT
